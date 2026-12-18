@@ -3,29 +3,6 @@
 // For two YZ-map ROOT files (output of yz_median_planes_sce.C), compare the
 // correction-factor maps CzyHist_<plane>_<tpc> bin by bin and histogram the
 // percentage difference:
-//
-//     % diff = (Czy_new - Czy_ref) / Czy_ref * 100
-//
-// and the signed difference (no units, Czy is a ratio):
-//
-//     diff = Czy_new - Czy_ref
-//
-// One entry per YZ pixel. Pixels that are empty (0) in either file are skipped.
-// One histogram per plane and TPC (6 for % diff, 6 for diff). Each set of 6 shares its binning.
-//
-// Usage (from src/):
-//   root -l -b -q 'compare_czy_percent_diff.C("<ref file>", "<new file>")'
-//
-// Optional arguments:
-//   label_ref, label_new : legend/title text (default: taken from the "(...)" in the file names)
-//   range                : x-axis goes from -range to +range in %. <= 0 means automatic.
-//   nbins                : number of bins (default 100)
-//   out_dir              : where the ROOT file and PNGs go
-//   range_diff           : like range, but for the Czy_new - Czy_ref plots. <= 0 means automatic.
-//
-// Output:
-//   <out_dir>/czy_pdiff_<new>_vs_<ref>.root          12 histograms (pdiff_* and diff_*)
-//   <out_dir>/czy_pdiff_<new>_vs_<ref>/*.png          one PNG per plane/TPC + one summary PNG, for each set
 
 #include <TFile.h>
 #include <TH1.h>
